@@ -57,7 +57,7 @@ async function getCandles(symbol, interval, limit = 100) {
 
     if (res.data.code !== '00000' || !Array.isArray(res.data.data)) return [];
 
-    // Bitget gibt Candles als [ts, open, high, low, close, volume] zurück
+    // Bitget gibt Candles im Format [ts, open, high, low, close, volume] zurück
     return res.data.data.map(candle => ({
       timestamp: parseInt(candle[0]),
       open: parseFloat(candle[1]),
