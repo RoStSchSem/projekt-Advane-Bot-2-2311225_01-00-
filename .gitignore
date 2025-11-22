@@ -37,4 +37,4 @@ package-lock.json
 Thumbs.db
 
 # Railway
-.run/
+.run/.env
