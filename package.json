@@ -1,14 +1,15 @@
 {
-  "name": "arena-alpha-trading-bot",
-  "version": "2.0.2",
-  "description": "Arena Alpha AI Trading Bot mit Telegram-Integration",
+  "name": "arena-alpha-multi-coin-bot",
+  "version": "3.0.0",
+  "description": "Arena Alpha AI Multi-Coin Trading Bot mit Telegram-Integration",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "NODE_ENV=development node server.js",
     "test": "node test-connections.js",
     "test:bitget": "node test-bidget.js",
-    "test:telegram": "node test-telegram.js"
+    "test:telegram": "node test-telegram.js",
+    "test:symbols": "node -e \"require('./server.js'); console.log('Testing multiple symbols...')\""
   },
   "dependencies": {
     "axios": "^1.7.7",
@@ -22,6 +23,7 @@
     "trading-bot",
     "crypto",
     "ai",
+    "multi-coin",
     "deepseek",
     "bitget",
     "arena-alpha"
