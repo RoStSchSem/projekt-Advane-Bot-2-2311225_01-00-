@@ -1,4 +1,4 @@
-// bitgetClient.js – Qwenny – Korrekte Bitget API-Anbindung mit korrekten Granularitäten
+// bitgetClient.js – Qwenny – Korrigierte Bitget API-Anbindung mit korrekten Granularitäten
 const axios = require('axios');
 
 // ✅ Mapping von interner Granularität zu Bitget
@@ -57,6 +57,7 @@ async function getCandles(symbol, interval, limit = 100) {
 
     if (res.data.code !== '00000' || !Array.isArray(res.data.data)) return [];
 
+    // Bitget gibt Candles als [ts, open, high, low, close, volume] zurück
     return res.data.data.map(candle => ({
       timestamp: parseInt(candle[0]),
       open: parseFloat(candle[1]),
@@ -66,6 +67,7 @@ async function getCandles(symbol, interval, limit = 100) {
       volume: parseFloat(candle[5])
     })).reverse(); // Älteste zuerst für technische Indikatoren
   } catch (e) {
+    console.error(` candle-Fehler für ${symbol} (${interval}):`, e.message);
     return [];
   }
 }
