@@ -1,15 +1,13 @@
 {
-  "name": "arena-alpha-multi-coin-bot",
-  "version": "3.0.0",
-  "description": "Arena Alpha AI Multi-Coin Trading Bot mit Telegram-Integration",
+  "name": "alpha-arena-railway-bot",
+  "version": "4.0.0",
+  "description": "Alpha Arena AI Trading Bot optimized for Railway 24/7 operation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "NODE_ENV=development node server.js",
     "test": "node test-connections.js",
-    "test:bitget": "node test-bidget.js",
-    "test:telegram": "node test-telegram.js",
-    "test:symbols": "node -e \"require('./server.js'); console.log('Testing multiple symbols...')\""
+    "health": "curl http://localhost:10000/health"
   },
   "dependencies": {
     "axios": "^1.7.7",
@@ -21,11 +19,13 @@
   },
   "keywords": [
     "trading-bot",
+    "alpha-arena",
+    "ai-trading",
     "crypto",
-    "ai",
-    "multi-coin",
     "deepseek",
-    "bitget",
-    "arena-alpha"
-  ]
+    "railway",
+    "telegram-bot"
+  ],
+  "author": "Alpha Arena Team",
+  "license": "MIT"
 }
