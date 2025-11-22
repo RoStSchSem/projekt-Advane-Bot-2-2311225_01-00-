@@ -1,4 +1,4 @@
-// bitgetClient.js – Qwenny – Korrigierte Bitget API-Anbindung mit korrekten Granularitäten
+// bitgetClient.js – Qwenny – Korrekte Bitget API-Anbindung mit korrekten Granularitäten
 const axios = require('axios');
 
 // ✅ Mapping von interner Granularität zu Bitget
@@ -23,21 +23,21 @@ const GRANULARITY_MAP = {
   '1h': '1H',
   '4h': '4H',
   '1d': '1D',
-  '1w': '1W'
+  '1w': '1W',
+  '1mon': '1M'
 };
 
 async function getSpotPrice(symbol) {
   try {
-    const response = await axios.get('https://api.bitget.com/api/v2/spot/market/tickers', {
+    const res = await axios.get('https://api.bitget.com/api/v2/spot/market/tickers', {
       params: { symbol },
       timeout: 5000
     });
-
-    if (response.data.code === '00000' && response.data.data?.[0]?.lastPr) {
-      return parseFloat(response.data.data[0].lastPr);
+    if (res.data.code === '00000' && res.data.data?.[0]?.lastPr) {
+      return parseFloat(res.data.data[0].lastPr);
     }
     return null;
-  } catch (error) {
+  } catch (e) {
     return null;
   }
 }
@@ -50,21 +50,14 @@ async function getCandles(symbol, interval, limit = 100) {
       return [];
     }
 
-    const response = await axios.get('https://api.bitget.com/api/v2/spot/market/candles', {
-      params: {
-        symbol: symbol,
-        granularity: granularity,
-        limit: Math.min(limit, 1000) // Max 1000 bei Bitget
-      },
+    const res = await axios.get('https://api.bitget.com/api/v2/spot/market/candles', {
+      params: { symbol, granularity, limit: Math.min(limit, 1000) },
       timeout: 10000
     });
 
-    if (response.data.code !== '00000') {
-      throw new Error(`Bitget API Error: ${response.data.msg}`);
-    }
+    if (res.data.code !== '00000' || !Array.isArray(res.data.data)) return [];
 
-    // Bitget gibt Candles im Format [ts, open, high, low, close, volume] zurück
-    return response.data.data.map(candle => ({
+    return res.data.data.map(candle => ({
       timestamp: parseInt(candle[0]),
       open: parseFloat(candle[1]),
       high: parseFloat(candle[2]),
@@ -72,8 +65,7 @@ async function getCandles(symbol, interval, limit = 100) {
       close: parseFloat(candle[4]),
       volume: parseFloat(candle[5])
     })).reverse(); // Älteste zuerst für technische Indikatoren
-  } catch (error) {
-    console.error(` candle-Fehler für ${symbol} (${interval}):`, error.message);
+  } catch (e) {
     return [];
   }
 }

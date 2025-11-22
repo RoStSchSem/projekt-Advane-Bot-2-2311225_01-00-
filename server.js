@@ -82,22 +82,22 @@ async function tradingCycle() {
   for (const symbol of SYMBOLS_TO_WATCH) {
     log('debug', `🔍 Analysiere ${symbol}...`);
 
-    // Hole Daten von Bitget
+    // Hole Daten von Bitget (mit korrekten Granularitäten)
     const price = await getSpotPrice(symbol);
-    const candles = await getCandles(symbol, '15m', 50); // 50 Candles für Indikatoren
+    const candles = await getCandles(symbol, '15m', 96); // 96 = 24h a 15min
 
     if (price === null || candles.length === 0) {
       log('warn', `⚠️ Keine 15min-Daten für ${symbol} – überspringe`);
       continue;
     }
 
-    // Candle-URL und Antwort (nur im Debug-Modus)
-    log('debug', `🕯️ 15min-URL: https://api.bitget.com/api/v2/spot/market/candles?symbol=${symbol}&granularity=15m&limit=50`);
+    // Candle-URLs und Antworten (nur im Debug-Modus)
+    log('debug', `🕯️ 15min-URL: https://api.bitget.com/api/v2/spot/market/candles?symbol=${symbol}&granularity=15m&limit=96`);
     log('debug', `📄 15min-Antwort: ${JSON.stringify(candles.slice(-2))}`); // Nur letzte 2 Candles anzeigen, wenn Debug
 
     // Einmalige Startup-Test-Nachricht (nur beim allerersten Durchlauf)
     if (!hasSentStartupMessage) {
-      const startupMessage = `✅ *Qwenny: Startup bestätigt – läuft für alle Symbole (15min-only)*\n\n` +
+      const startupMessage = `✅ *Qwenny: Startup bestätigt – läuft für alle Symbole*\n\n` +
         `Erstes Symbol: ${symbol}\nPreis: ${price}\nZeit: ${new Date().toISOString()}\nStatus: OK – Benachrichtigungssystem funktioniert!`;
 
       const telegramSuccess = await sendTelegram(startupMessage);
