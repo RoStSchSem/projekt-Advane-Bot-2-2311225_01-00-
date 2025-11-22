@@ -1,12 +1,13 @@
 {
   "name": "arena-alpha-trading-bot",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Arena Alpha AI Trading Bot mit Telegram-Integration",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "NODE_ENV=development node server.js",
-    "test": "node test-connections.js"
+    "test": "node test-connections.js",
+    "test:bitget": "node test-bidget.js"
   },
   "dependencies": {
     "axios": "^1.7.7",

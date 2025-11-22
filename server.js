@@ -325,12 +325,12 @@ const tradingEngine = new TradingEngine();
 
 async function initializeBot() {
   console.log('🚀 Initialisiere Arena Alpha Trading Bot...');
-  console.log('=' * 50);
+  console.log('==================================================');
   console.log(`📊 Symbol: ${CONFIG.symbol}`);
   console.log(`⏱️  Intervall: ${CONFIG.interval}`);
   console.log(`🔄 Cycle: ${CONFIG.cycleInterval / 1000} Sekunden`);
   console.log(`🎯 Confidence Threshold: ${CONFIG.confidenceThreshold * 100}%`);
-  console.log('=' * 50);
+  console.log('==================================================');
 
   // Startup Nachricht
   if (tradingEngine.telegram.enabled) {

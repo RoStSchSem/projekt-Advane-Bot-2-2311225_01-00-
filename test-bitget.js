@@ -8,7 +8,7 @@ async function test() {
   const candles = await getCandles('BTCUSDT', '15min', 5);
   console.log('✅ Anzahl Candles:', candles.length);
   if (candles.length > 0) {
-    console.log('Letzte Candle:', candles[0]);
+    console.log('Letzte Candle:', candles[candles.length - 1]);
   }
 }
 
