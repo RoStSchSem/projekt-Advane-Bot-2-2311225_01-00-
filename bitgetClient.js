@@ -1,4 +1,4 @@
-// bitgetClient.js - Erweiterte Bitget API Client
+// bitgetClient.js - Bitget API Client
 const axios = require('axios');
 
 const GRANULARITY_MAP = {
