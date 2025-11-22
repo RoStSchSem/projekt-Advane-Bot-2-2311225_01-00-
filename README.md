@@ -1,2 +1,2 @@
 # projekt-basis-bot
-„Basis Bot – Deepseek + TradingView + Render“
+„Advance Bot – Deepseek + TradingView + Railway + Telegram“
