@@ -1,7 +1,7 @@
 {
   "name": "projekt-advance-bot",
   "version": "1.0.0",
-  "description": "Qwenny – Multi-Symbol KI-Handelsbot mit technischen Indikatoren, Alpha-Arena-Prompt, Telegram, Confidence 75%",
+  "description": "Qwenny – Multi-Symbol KI-Handelsbot mit technischen Indikatoren, Alpha-Arena-Prompt, Telegram",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
